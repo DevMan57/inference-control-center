@@ -1,0 +1,44 @@
+appId: dev.henri.inference-control-center
+productName: Inference Control Center
+copyright: Copyright © 2024 Henri Smith
+directories:
+  buildResources: resources
+  output: dist-app
+files:
+  - out/**/*
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+asarUnpack:
+  - resources/**
+extraResources:
+  - from: resources/
+    to: resources/
+    filter:
+      - '**/*'
+win:
+  executableName: InferenceControlCenter
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  artifactName: Inference-Control-Center-${version}-setup.${ext}
+  shortcutName: Inference Control Center
+  uninstallDisplayName: Inference Control Center
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  installerHeaderIcon: resources/icon.ico
+publish:
+  provider: generic
+  url: ''
+npmRebuild: true

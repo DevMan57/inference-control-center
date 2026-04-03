@@ -1,0 +1,15 @@
+node_modules/
+dist/
+out/
+dist-app/
+.DS_Store
+*.log
+
+# Generated files
+resources/icon.ico
+resources/_icon_tmp.png
+installer/*.exe
+installer/*.msi
+
+# Electron cache
+.electron/
